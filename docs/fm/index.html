@@ -19,7 +19,21 @@
     nav .placeholder-link { text-decoration: underline; }
     .back { margin: 2.5rem auto 3rem; font-size: 1.35rem; }
     .back a { color: white; }
-    .station-note { color: #000; margin: 3rem auto; }
+    .station-note {
+      display: block;
+      margin: 3rem auto;
+      padding: 0 .75rem;
+      min-height: 44px;
+      max-width: 100%;
+      border: 0;
+      background: transparent;
+      color: #000;
+      font: inherit;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+    .station-note[aria-pressed="true"] { color: #fff; }
+    .station-note:focus-visible { outline: 1px dotted white; }
     .station-note::selection { color: #000; background: #fff; }
   </style>
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -46,7 +60,14 @@
       </ul>
     </nav>
     <p class="back"><a href="/">Back to Home</a></p>
-    <p class="station-note">window shaking volume levels</p>
+    <button type="button" class="station-note" aria-pressed="false">window shaking volume levels</button>
   </main>
+  <script>
+    const note = document.querySelector(".station-note");
+    note.addEventListener("click", () => {
+      const revealed = note.getAttribute("aria-pressed") === "true";
+      note.setAttribute("aria-pressed", String(!revealed));
+    });
+  </script>
 </body>
 </html>
